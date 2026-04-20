@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Countries — Still Supper</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.menu-hero {
+  background: var(--navy);
+  padding: 60px 48px 48px;
+  text-align: center;
+}
+.menu-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 52px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.menu-hero p {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 18px;
+  color: rgba(255,255,255,0.65);
+  margin-bottom: 36px;
+}
+
+
+.countries-list {
+  padding: 60px 48px 80px;
+  background: var(--cream);
+}
+.countries-list-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 32px;
+  max-width: 800px;
+  margin: 40px auto 0;
+}
+
+/* Big country card for menu page */
+.menu-country-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+  display: grid;
+  grid-template-columns: 340px 1fr;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+.menu-country-card:hover { transform: translateY(-3px); box-shadow: var(--shadow-lg); }
+.menu-country-card-img { position: relative; }
+.menu-country-card-img img { width: 100%; height: 100%; object-fit: cover; }
+.menu-country-card-body { padding: 28px 32px; display: flex; flex-direction: column; justify-content: space-between; }
+.menu-country-card-top { }
+.menu-country-header { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; }
+.menu-country-name { font-family: var(--font-serif); font-size: 28px; font-weight: 700; color: var(--navy); }
+.menu-country-region { font-size: 14px; color: var(--gray); margin-bottom: 20px; }
+.menu-country-courses { display: flex; flex-direction: column; gap: 6px; margin-bottom: 16px; }
+.menu-course-row { display: flex; gap: 6px; font-size: 14px; }
+.menu-course-label { font-weight: 700; color: var(--navy); min-width: 80px; }
+.menu-course-dish { color: var(--text-mid); }
+.menu-country-add { font-size: 14px; color: var(--gold); font-weight: 700; margin-top: 4px; }
+.menu-card-footer { display: flex; align-items: center; justify-content: space-between; padding-top: 20px; border-top: 1px solid var(--gray-border); }
+.menu-price { font-family: var(--font-serif); font-size: 24px; font-weight: 700; color: var(--navy); }
+.menu-price span { font-size: 14px; font-weight: 400; color: var(--gray); font-family: var(--font-sans); }
+
+@media (max-width: 768px) {
+  .menu-country-card { grid-template-columns: 1fr; }
+  .menu-country-card-img { height: 200px; }
+  .menu-hero h1 { font-size: 36px; }
+  .countries-list { padding: 40px 16px 60px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Still Supper</a>
+  <ul class="nav-links">
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="menu.html" style="color:var(--gold);">Countries</a></li>
+    <li><a href="subscription.html">Subscribe</a></li>
+    <li><a href="gifts.html">Gift a Meal</a></li>
+  </ul>
+  <a href="menu.html" class="btn-nav-cta">Order Now</a>
+  <button class="nav-cart" onclick="window.location.href='cart.html'" aria-label="Cart">
+    <img src="Assets/Images/market.png" alt="Cart" style="width:28px;height:28px;filter:brightness(0) invert(1);display:block;"><span class="cart-badge" style="display:none;">0</span>
+  </button>
+  <button class="nav-hamburger">☰</button>
+</nav>
+
+<!-- HERO WITH SEARCH -->
+<div class="menu-hero">
+  <h1>Explore Our Countries</h1>
+  <p>Choose your next cultural dining adventure</p>
+  <div class="search-bar">
+    <span class="search-icon">🔍</span>
+    <input type="text" placeholder="Search countries or dishes..." id="search-input" oninput="filterCountries()">
+  </div>
+</div>
+
+<!-- COUNTRIES LIST -->
+<section class="countries-list">
+  <div class="container">
+    <div class="countries-list-grid" id="countries-grid">
+
+      <!-- Barbados -->
+      <div class="menu-country-card" data-country="barbados">
+        <div class="menu-country-card-img">
+          <img src="Assets/Images/Menu Page/Barabdos_Beach.png" alt="Barbados">
+          <span class="badge-this-month" style="top:12px;right:12px;">★ This Month</span>
+        </div>
+        <div class="menu-country-card-body">
+          <div class="menu-country-card-top">
+            <div class="menu-country-header">
+              <span style="font-size:24px;">🇧🇧</span>
+              <span class="menu-country-name">Barbados</span>
+            </div>
+            <div class="menu-country-region">Caribbean · Pescatarian option</div>
+            <div class="menu-country-courses">
+              <div class="menu-course-row"><span class="menu-course-label">Starter:</span><span class="menu-course-dish">Bajan Fishcakes</span></div>
+              <div class="menu-course-row"><span class="menu-course-label">Main:</span><span class="menu-course-dish">Steam Fish &amp; Coucou</span></div>
+              <div class="menu-course-row"><span class="menu-course-label">Dessert:</span><span class="menu-course-dish">Coconut Bread &amp; Ice Cream</span></div>
+            </div>
+            <div class="menu-country-add">+ Rum Sour Available</div>
+          </div>
+          <div class="menu-card-footer">
+            <div class="menu-price">From £32 <span>/ person</span></div>
+            <a href="country-barbados.html" class="btn-primary">View &amp; Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Japan -->
+      <div class="menu-country-card" data-country="japan">
+        <div class="menu-country-card-img">
+          <img src="Assets/Images/Menu Page/Japan.png" alt="Japan">
+        </div>
+        <div class="menu-country-card-body">
+          <div class="menu-country-card-top">
+            <div class="menu-country-header">
+              <span style="font-size:24px;">🇯🇵</span>
+              <span class="menu-country-name">Japan</span>
+            </div>
+            <div class="menu-country-region">Asia · Vegetarian option</div>
+            <div class="menu-country-courses">
+              <div class="menu-course-row"><span class="menu-course-label">Starter:</span><span class="menu-course-dish">Miso Soup</span></div>
+              <div class="menu-course-row"><span class="menu-course-label">Main:</span><span class="menu-course-dish">Chicken Katsu Curry</span></div>
+              <div class="menu-course-row"><span class="menu-course-label">Dessert:</span><span class="menu-course-dish">Mochi Ice Cream</span></div>
+            </div>
+            <div class="menu-country-add">+ Japanese Sake Available</div>
+          </div>
+          <div class="menu-card-footer">
+            <div class="menu-price">From £32 <span>/ person</span></div>
+            <a href="country-japan.html" class="btn-primary">View &amp; Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Morocco -->
+      <div class="menu-country-card" data-country="morocco">
+        <div class="menu-country-card-img">
+          <img src="Assets/Images/Menu Page/Morocco.png" alt="Morocco">
+        </div>
+        <div class="menu-country-card-body">
+          <div class="menu-country-card-top">
+            <div class="menu-country-header">
+              <span style="font-size:24px;">🇲🇦</span>
+              <span class="menu-country-name">Morocco</span>
+            </div>
+            <div class="menu-country-region">Africa · Vegetarian option</div>
+            <div class="menu-country-courses">
+              <div class="menu-course-row"><span class="menu-course-label">Starter:</span><span class="menu-course-dish">Harira Soup</span></div>
+              <div class="menu-course-row"><span class="menu-course-label">Main:</span><span class="menu-course-dish">Lamb Tagine</span></div>
+              <div class="menu-course-row"><span class="menu-course-label">Dessert:</span><span class="menu-course-dish">Chebakia &amp; Mint Tea</span></div>
+            </div>
+            <div class="menu-country-add">+ Moroccan Mint Tea Available</div>
+          </div>
+          <div class="menu-card-footer">
+            <div class="menu-price">From £32 <span>/ person</span></div>
+            <a href="#" class="btn-primary">View &amp; Order →</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Jamaica -->
+      <div class="menu-country-card" data-country="jamaica">
+        <div class="menu-country-card-img">
+          <img src="Assets/Images/Menu Page/Jamaica.png" alt="Jamaica">
+        </div>
+        <div class="menu-country-card-body">
+          <div class="menu-country-card-top">
+            <div class="menu-country-header">
+              <span style="font-size:24px;">🇯🇲</span>
+              <span class="menu-country-name">Jamaica</span>
+            </div>
+            <div class="menu-country-region">Caribbean · Chicken variation</div>
+            <div class="menu-country-courses">
+              <div class="menu-course-row"><span class="menu-course-label">Starter:</span><span class="menu-course-dish">Lime &amp; Jerk Corn</span></div>
+              <div class="menu-course-row"><span class="menu-course-label">Main:</span><span class="menu-course-dish">Jerk Chicken &amp; Festival</span></div>
+              <div class="menu-course-row"><span class="menu-course-label">Dessert:</span><span class="menu-course-dish">Rum Cake</span></div>
+            </div>
+            <div class="menu-country-add">+ Red Stripe Beer Available</div>
+          </div>
+          <div class="menu-card-footer">
+            <div class="menu-price">From £32 <span>/ person</span></div>
+            <a href="#" class="btn-primary">View &amp; Order →</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><div class="footer-brand-name">Still Supper</div><p class="footer-tagline">Bringing the world to your door.</p></div>
+    <div class="footer-col"><div class="footer-col-title">Explore</div><ul><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Countries</a></li><li><a href="#">How It Works</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Order</div><ul><li><a href="menu.html">Menu</a></li><li><a href="subscription.html">Subscribe</a></li><li><a href="gifts.html">Gift a Meal</a></li><li><a href="#">Corporate</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Support</div><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Allergen Info</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Passport</div><ul><li><a href="#">My Stamps</a></li><li><a href="#">Rewards</a></li><li><a href="#">My Account</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Cookie Policy</a><a href="#">Allergen Disclaimer</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+function filterCountries() {
+  const q = document.getElementById('search-input').value.toLowerCase();
+  document.querySelectorAll('.menu-country-card').forEach(card => {
+    card.style.display = card.textContent.toLowerCase().includes(q) ? '' : 'none';
+  });
+}
+</script>
+</body>
+</html>

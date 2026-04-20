@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Payment — Still Supper</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.checkout-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px;
+  background: var(--cream);
+}
+.checkout-form-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+.checkout-form-card h2 {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 28px;
+}
+.card-icon { width: 20px; height: 14px; background: var(--gray-light); border-radius: 3px; flex-shrink: 0; }
+.card-input-wrap { position: relative; }
+.card-input-icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 20px; height: 14px; background: var(--gray-light); border-radius: 3px; }
+.card-input-padded { padding-left: 46px !important; }
+
+.divider-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 20px 0;
+}
+.divider-or span { font-size: 13px; color: var(--gray); white-space: nowrap; }
+.divider-or::before, .divider-or::after { content: ''; flex: 1; height: 1px; background: var(--gray-border); }
+
+.success-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(26,26,46,0.85);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.success-overlay.show { display: flex; }
+.success-box {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 56px 48px;
+  text-align: center;
+  max-width: 480px;
+  width: 90%;
+  box-shadow: var(--shadow-lg);
+}
+.success-icon { font-size: 56px; margin-bottom: 20px; }
+.success-box h2 { font-family: var(--font-serif); font-size: 32px; font-weight: 700; color: var(--navy); margin-bottom: 12px; }
+.success-box p { font-size: 16px; color: var(--gray); line-height: 1.6; margin-bottom: 28px; }
+
+@media (max-width: 900px) {
+  .checkout-layout { grid-template-columns: 1fr; padding: 24px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Still Supper</a>
+  <ul class="nav-links">
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="menu.html">Countries</a></li>
+    <li><a href="subscription.html">Subscribe</a></li>
+    <li><a href="gifts.html">Gift a Meal</a></li>
+  </ul>
+  <a href="menu.html" class="btn-nav-cta">Order Now</a>
+  <button class="nav-cart" onclick="window.location.href='cart.html'" aria-label="Cart">
+    <img src="Assets/Images/market.png" alt="Cart" style="width:28px;height:28px;filter:brightness(0) invert(1);display:block;"><span class="cart-badge" style="display:none;">0</span>
+  </button>
+  <button class="nav-hamburger">☰</button>
+</nav>
+
+<!-- PROGRESS -->
+<div class="checkout-progress">
+  <div class="progress-steps">
+    <div class="progress-step done">
+      <div class="progress-step-num">✓</div>
+      <div class="progress-step-label">Your Bag</div>
+    </div>
+    <div class="progress-line done"></div>
+    <div class="progress-step done">
+      <div class="progress-step-num">✓</div>
+      <div class="progress-step-label">Delivery Details</div>
+    </div>
+    <div class="progress-line done"></div>
+    <div class="progress-step active">
+      <div class="progress-step-num">3</div>
+      <div class="progress-step-label">Payment</div>
+    </div>
+  </div>
+</div>
+
+<!-- CHECKOUT LAYOUT -->
+<div style="background:var(--cream);min-height:70vh;">
+  <div class="checkout-layout">
+    <div class="checkout-form-card">
+
+      <!-- DELIVERY CONFIRMATION -->
+      <div class="delivery-info-box" id="delivery-info-box">
+        <div class="delivery-info-icon"></div>
+        <div class="delivery-info-text">
+          Delivering to: <strong id="delivery-address-text">—</strong>
+        </div>
+        <a href="details.html" style="margin-left:auto;font-size:13px;color:var(--gold);font-weight:700;white-space:nowrap;">Edit</a>
+      </div>
+
+      <h2>Payment</h2>
+
+      <form id="payment-form">
+        <div class="form-group" style="margin-bottom:16px;">
+          <label class="form-label">Card Number <span class="req">*</span></label>
+          <div class="card-input-wrap">
+            <div class="card-input-icon"></div>
+            <input type="text" class="form-input card-input-padded" placeholder="1234 5678 9012 3456" maxlength="19" id="card-num" required>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+          <div class="form-group">
+            <label class="form-label">Expiry Date <span class="req">*</span></label>
+            <input type="text" class="form-input" placeholder="MM / YY" maxlength="7" id="card-exp" required>
+          </div>
+          <div class="form-group">
+            <label class="form-label">CVV <span class="req">*</span></label>
+            <input type="text" class="form-input" placeholder="123" maxlength="4" id="card-cvv" required>
+          </div>
+        </div>
+
+        <div class="form-group" style="margin-bottom:20px;">
+          <label class="form-label">Name on Card <span class="req">*</span></label>
+          <input type="text" class="form-input" placeholder="Full name as it appears on your card" id="card-name" required>
+        </div>
+
+        <div class="divider-or"><span>or pay with</span></div>
+
+        <button type="button" class="btn-dark" style="width:100%;font-size:16px;padding:16px;margin-bottom:20px;" onclick="placeOrder()">
+           Apple Pay
+        </button>
+
+        <div class="checkbox-row" style="margin-bottom:24px;">
+          <div class="checkbox-custom" onclick="toggleBilling(this)">✓</div>
+          <span class="checkbox-label">Billing address same as delivery address</span>
+        </div>
+
+        <button type="submit" class="btn-primary" style="width:100%;font-size:17px;padding:18px;">
+          Place Order →
+        </button>
+      </form>
+    </div>
+
+    <!-- ORDER SUMMARY -->
+    <div>
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div id="order-summary-lines"></div>
+        <div style="margin-top:16px;padding-top:16px;border-top:1px solid var(--gray-border);">
+          <div style="display:flex;align-items:center;gap:8px;font-size:13px;color:var(--gray);">
+            <span>🔒</span> Secured by SSL encryption
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- SUCCESS OVERLAY -->
+<div class="success-overlay" id="success-overlay">
+  <div class="success-box">
+    <div class="success-icon">🎉</div>
+    <h2>Order Placed!</h2>
+    <p>Your culinary journey is confirmed. We'll send tracking updates to your email. Get ready to taste the world.</p>
+    <a href="index.html" class="btn-primary" style="width:100%;" onclick="clearOrderData()">Back to Home</a>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><div class="footer-brand-name">Still Supper</div><p class="footer-tagline">Bringing the world to your door.</p></div>
+    <div class="footer-col"><div class="footer-col-title">Explore</div><ul><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Countries</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Order</div><ul><li><a href="menu.html">Menu</a></li><li><a href="subscription.html">Subscribe</a></li><li><a href="gifts.html">Gift a Meal</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Support</div><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Allergen Info</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Passport</div><ul><li><a href="#">My Stamps</a></li><li><a href="#">Rewards</a></li><li><a href="#">My Account</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Cookie Policy</a><a href="#">Allergen Disclaimer</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+// Format card number
+document.getElementById('card-num').addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g,'').replace(/(.{4})/g,'$1 ').trim().slice(0,19);
+});
+// Format expiry
+document.getElementById('card-exp').addEventListener('input', function() {
+  this.value = this.value.replace(/\D/g,'').replace(/^(\d{2})(\d)/,'$1 / $2').slice(0,7);
+});
+
+function toggleBilling(el) {
+  el.textContent = el.textContent === '✓' ? '' : '✓';
+}
+
+function placeOrder() {
+  document.getElementById('success-overlay').classList.add('show');
+}
+
+function clearOrderData() {
+  localStorage.removeItem(CART_KEY);
+  localStorage.removeItem('stillsupper_delivery');
+}
+
+document.getElementById('payment-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  placeOrder();
+});
+
+document.addEventListener('DOMContentLoaded', () => {
+  // Show delivery info
+  const d = JSON.parse(localStorage.getItem('stillsupper_delivery') || '{}');
+  if (d.street) {
+    document.getElementById('delivery-address-text').textContent =
+      `${d.street}, ${d.city} · ${d.date}`;
+  }
+  // Order summary
+  const cart = getCart();
+  const sub = cart.reduce((s,i) => s + i.price*(i.qty||1), 0);
+  document.getElementById('order-summary-lines').innerHTML =
+    cart.map(i => `<div class="order-line"><span>${i.name} × ${i.qty||1}</span><span>£${i.price*(i.qty||1)}</span></div>`).join('') +
+    `<div class="order-line"><span>Delivery</span><span style="color:var(--gold)">Free</span></div>` +
+    `<div class="order-line-total"><span>Total</span><span>£${sub}</span></div>`;
+});
+</script>
+</body>
+</html>

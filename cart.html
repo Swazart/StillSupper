@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Your Cart — Still Supper</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.cart-hero {
+  background: var(--cream-light);
+  border-bottom: 1px solid var(--gray-border);
+  padding: 32px 48px;
+}
+.cart-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 44px;
+  font-weight: 700;
+  color: var(--navy);
+}
+.cart-hero .breadcrumb {
+  font-size: 13px;
+  color: var(--gray);
+  margin-bottom: 8px;
+}
+.cart-hero .breadcrumb a { color: var(--gold); }
+
+.cart-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 32px;
+  padding: 40px 48px 80px;
+  background: var(--cream);
+  max-width: 1300px;
+  margin: 0 auto;
+}
+
+.cart-main h2 {
+  font-family: var(--font-serif);
+  font-size: 24px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+
+/* SUGGESTIONS */
+.suggestions { margin-top: 40px; }
+.suggestions h2 {
+  font-family: var(--font-serif);
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 20px;
+}
+.suggestions-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 20px; }
+.suggest-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.suggest-card img { width: 100%; height: 140px; object-fit: cover; }
+.suggest-card-body { padding: 16px; }
+.suggest-card-header { display: flex; align-items: center; gap: 8px; margin-bottom: 4px; }
+.suggest-card-name { font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--navy); }
+.suggest-price { font-size: 13px; color: var(--gray); margin-bottom: 12px; }
+
+@media (max-width: 900px) {
+  .cart-layout { grid-template-columns: 1fr; }
+  .cart-hero { padding: 24px 20px; }
+  .suggestions-grid { grid-template-columns: 1fr; }
+}
+@media (max-width: 600px) {
+  .cart-layout { padding: 20px 16px 60px; }
+  .cart-hero h1 { font-size: 32px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Still Supper</a>
+  <ul class="nav-links">
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="menu.html">Countries</a></li>
+    <li><a href="subscription.html">Subscribe</a></li>
+    <li><a href="gifts.html">Gift a Meal</a></li>
+  </ul>
+  <a href="menu.html" class="btn-nav-cta">Add More</a>
+  <button class="nav-cart" onclick="window.location.href='cart.html'" aria-label="Cart">
+    <img src="Assets/Images/market.png" alt="Cart" style="width:28px;height:28px;filter:brightness(0) invert(1);display:block;"><span class="cart-badge" style="display:none;">0</span>
+  </button>
+  <button class="nav-hamburger">☰</button>
+</nav>
+
+<!-- HEADER -->
+<div class="cart-hero">
+  <div class="breadcrumb"><a href="index.html">Home</a> › Your Cart</div>
+  <h1>Your Cart</h1>
+</div>
+
+<!-- CART LAYOUT -->
+<div class="cart-layout">
+  <div class="cart-main">
+    <h2>Your Experiences</h2>
+    <div id="cart-items">
+      <!-- Populated by JS -->
+    </div>
+
+    <!-- SUGGESTIONS -->
+    <div class="suggestions">
+      <h2>You Might Also Like</h2>
+      <div class="suggestions-grid">
+        <div class="suggest-card">
+          <img src="Assets/Images/Cart Page/Morocco.png" alt="Morocco">
+          <div class="suggest-card-body">
+            <div class="suggest-card-header">
+              <span style="font-size:20px;">🇲🇦</span>
+              <span class="suggest-card-name">Morocco</span>
+            </div>
+            <div class="suggest-price">From £32 per person</div>
+            <button class="btn-primary" style="width:100%;" onclick="addToCart({id:'morocco',name:'Morocco',flag:'🇲🇦',starter:'Harira Soup',main:'Lamb Tagine',dessert:'Chebakia & Mint Tea',beverage:null,price:32,qty:1});initCartPage();">Add to Cart</button>
+          </div>
+        </div>
+        <div class="suggest-card">
+          <img src="Assets/Images/Cart Page/Jamaica.png" alt="Jamaica">
+          <div class="suggest-card-body">
+            <div class="suggest-card-header">
+              <span style="font-size:20px;">🇯🇲</span>
+              <span class="suggest-card-name">Jamaica</span>
+            </div>
+            <div class="suggest-price">From £32 per person</div>
+            <button class="btn-primary" style="width:100%;" onclick="addToCart({id:'jamaica',name:'Jamaica',flag:'🇯🇲',starter:'Lime & Jerk Corn',main:'Jerk Chicken & Festival',dessert:'Rum Cake',beverage:null,price:32,qty:1});initCartPage();">Add to Cart</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ORDER SUMMARY -->
+  <div>
+    <div class="order-summary">
+      <h3>Order Summary</h3>
+      <div id="order-summary-lines">
+        <div style="text-align:center;padding:20px 0;color:var(--gray);font-size:14px;">Your cart is empty</div>
+      </div>
+      <button class="btn-primary" style="width:100%;margin-top:20px;font-size:16px;padding:16px;" onclick="proceedToDetails()">
+        Proceed to Delivery Details →
+      </button>
+      <a href="menu.html" style="display:block;text-align:center;margin-top:16px;font-size:14px;color:var(--gold);">← Continue Shopping</a>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><div class="footer-brand-name">Still Supper</div><p class="footer-tagline">Bringing the world to your door.</p></div>
+    <div class="footer-col"><div class="footer-col-title">Explore</div><ul><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Countries</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Order</div><ul><li><a href="menu.html">Menu</a></li><li><a href="subscription.html">Subscribe</a></li><li><a href="gifts.html">Gift a Meal</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Support</div><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Allergen Info</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Passport</div><ul><li><a href="#">My Stamps</a></li><li><a href="#">Rewards</a></li><li><a href="#">My Account</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Cookie Policy</a><a href="#">Allergen Disclaimer</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+function proceedToDetails() {
+  if (getCart().length === 0) {
+    showToast('Your cart is empty. Add a country first!');
+    return;
+  }
+  window.location.href = 'details.html';
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Subscribe — Still Supper</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.sub-hero {
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+}
+.sub-hero-content {
+  padding: 80px 48px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.sub-hero-img {
+  overflow: hidden;
+}
+.sub-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.sub-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 68px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.05;
+  max-width: 680px;
+  margin: 0 0 16px;
+}
+.sub-hero p {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 19px;
+  color: rgba(255,255,255,0.7);
+  max-width: 440px;
+  margin: 0;
+  line-height: 1.6;
+}
+
+.plans-section { background: var(--cream); padding: 72px 48px; }
+.plans-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 28px;
+  max-width: 1000px;
+  margin: 48px auto 0;
+}
+
+.features-section { background: var(--white); padding: 72px 48px; }
+.features-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 32px;
+  max-width: 1000px;
+  margin: 48px auto 0;
+  text-align: center;
+}
+.feature-item h3 { font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--navy); margin-top: 12px; margin-bottom: 8px; }
+.feature-item p { font-size: 14px; color: var(--gray); line-height: 1.6; }
+.feature-icon { font-size: 32px; }
+
+.sub-faq { background: var(--cream-light); padding: 72px 48px; }
+.faq-list { max-width: 680px; margin: 40px auto 0; display: flex; flex-direction: column; gap: 16px; }
+.faq-item {
+  background: var(--white);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow);
+  overflow: hidden;
+}
+.faq-question {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px 24px;
+  cursor: pointer;
+  font-weight: 700;
+  font-size: 15px;
+  color: var(--navy);
+}
+.faq-question .icon { color: var(--gold); font-size: 20px; transition: transform 0.2s; }
+.faq-answer {
+  display: none;
+  padding: 0 24px 20px;
+  font-size: 14px;
+  color: var(--text-mid);
+  line-height: 1.7;
+}
+.faq-item.open .faq-answer { display: block; }
+.faq-item.open .icon { transform: rotate(45deg); }
+
+@media (max-width: 900px) {
+  .plans-grid { grid-template-columns: 1fr; max-width: 400px; }
+  .features-grid { grid-template-columns: repeat(2,1fr); }
+  .sub-hero { grid-template-columns: 1fr; }
+  .sub-hero-img { height: 280px; }
+  .sub-hero h1 { font-size: 44px; }
+  .sub-hero-content, .plans-section, .features-section, .sub-faq { padding: 48px 20px; }
+}
+@media (max-width: 600px) {
+  .features-grid { grid-template-columns: 1fr 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Still Supper</a>
+  <ul class="nav-links">
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="menu.html">Countries</a></li>
+    <li><a href="subscription.html" style="color:var(--gold);">Subscribe</a></li>
+    <li><a href="gifts.html">Gift a Meal</a></li>
+  </ul>
+  <a href="#plans" class="btn-nav-cta">See Plans</a>
+  <button class="nav-cart" onclick="window.location.href='cart.html'" aria-label="Cart">
+    <img src="Assets/Images/market.png" alt="Cart" style="width:28px;height:28px;filter:brightness(0) invert(1);display:block;"><span class="cart-badge" style="display:none;">0</span>
+  </button>
+  <button class="nav-hamburger">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="sub-hero">
+  <div class="sub-hero-content">
+    <h1>Never Miss a Country</h1>
+    <p>A new world delivered to your door every month. Cancel anytime. No commitment.</p>
+  </div>
+  <div class="sub-hero-img">
+    <img src="Assets/Images/Subscription Page/Barabdos_Beach.png" alt="Barbados beach">
+  </div>
+</section>
+
+<!-- GOLD BANNER -->
+<div class="gold-banner" style="gap:40px;">
+  <span>🌍 New country every month</span>
+  <span class="gold-banner-dishes">Always something to discover</span>
+</div>
+
+<!-- PLANS -->
+<section class="plans-section" id="plans">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Choose Your Plan</h2>
+    <p class="section-subtitle" style="text-align:center;">All plans include free delivery, recipe card &amp; cultural notes</p>
+    <div class="plans-grid">
+
+      <!-- Solo -->
+      <div class="plan-card">
+        <div class="plan-card-header">
+          <h3>Solo</h3>
+          <p>1 person per delivery</p>
+        </div>
+        <div class="plan-card-body">
+          <div class="plan-price">$32</div>
+          <div class="plan-price-period">per month</div>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feature">1 new country monthly</div>
+            <div class="plan-feature">Full 3-course meal for 1</div>
+            <div class="plan-feature">Cultural info card</div>
+            <div class="plan-feature">Spotify playlist QR code</div>
+            <div class="plan-feature">Passport stamp included</div>
+            <div class="plan-feature">Cancel anytime</div>
+          </div>
+          <div class="plan-divider"></div>
+          <button class="btn-primary" style="width:100%;" onclick="subscribePlan('Solo', 32)">Subscribe — $32/mo</button>
+        </div>
+      </div>
+
+      <!-- Duo (highlighted) -->
+      <div class="plan-card" style="box-shadow:0 0 0 3px var(--gold),var(--shadow-lg);transform:translateY(-8px);">
+        <div class="plan-card-header" style="background:var(--gold);">
+          <h3>Duo</h3>
+          <p style="color:rgba(255,255,255,0.85);">2 people per delivery</p>
+        </div>
+        <div class="plan-card-body">
+          <div style="font-size:12px;font-weight:700;color:var(--gold);letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;">Most Popular</div>
+          <div class="plan-price">$52</div>
+          <div class="plan-price-period">per month</div>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feature">1 new country monthly</div>
+            <div class="plan-feature">Full 3-course meal for 2</div>
+            <div class="plan-feature">Cultural info card</div>
+            <div class="plan-feature">Spotify playlist QR code</div>
+            <div class="plan-feature">2 passport stamps included</div>
+            <div class="plan-feature">Priority delivery slots</div>
+            <div class="plan-feature">Cancel anytime</div>
+          </div>
+          <div class="plan-divider"></div>
+          <button class="btn-primary" style="width:100%;" onclick="subscribePlan('Duo', 52)">Subscribe — $52/mo</button>
+        </div>
+      </div>
+
+      <!-- Family -->
+      <div class="plan-card">
+        <div class="plan-card-header">
+          <h3>Family</h3>
+          <p>4 people per delivery</p>
+        </div>
+        <div class="plan-card-body">
+          <div class="plan-price">$78</div>
+          <div class="plan-price-period">per month</div>
+          <div class="plan-divider"></div>
+          <div class="plan-features">
+            <div class="plan-feature">1 new country monthly</div>
+            <div class="plan-feature">Full 3-course meal for 4</div>
+            <div class="plan-feature">Cultural info card &amp; activity sheet</div>
+            <div class="plan-feature">Spotify playlist QR code</div>
+            <div class="plan-feature">4 passport stamps included</div>
+            <div class="plan-feature">Priority delivery slots</div>
+            <div class="plan-feature">Kids' culture activity pack</div>
+            <div class="plan-feature">Cancel anytime</div>
+          </div>
+          <div class="plan-divider"></div>
+          <button class="btn-primary" style="width:100%;" onclick="subscribePlan('Family', 78)">Subscribe — $78/mo</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features-section">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">What's Included in Every Box</h2>
+    <div class="features-grid">
+      <div class="feature-item">
+        <div class="feature-icon">🌍</div>
+        <h3>A New Country</h3>
+        <p>A different destination every month, curated by our team</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🍽️</div>
+        <h3>3-Course Meal</h3>
+        <p>Starter, main and dessert — all authentic, all delicious</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">📖</div>
+        <h3>Recipe Card</h3>
+        <p>Learn to make every dish yourself at home</p>
+      </div>
+      <div class="feature-item">
+        <div class="feature-icon">🎵</div>
+        <h3>Spotify Playlist</h3>
+        <p>Scan the QR code and set the mood for your meal</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section class="sub-faq">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Frequently Asked Questions</h2>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I cancel my subscription at any time?</span>
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">Yes — cancel anytime with no fees. Your subscription will continue until the end of the current billing period.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>When do I find out the next country?</span>
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">We announce the next month's country on the 25th of each month. Subscribers get early access to the reveal email.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Can I skip a month?</span>
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">Yes, you can pause or skip a delivery from your account dashboard up to 5 days before your scheduled delivery date.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-question" onclick="toggleFaq(this)">
+          <span>Do you cater for dietary requirements?</span>
+          <span class="icon">+</span>
+        </div>
+        <div class="faq-answer">Most boxes include a vegetarian or pescatarian option. Allergen info is provided for every dish. You can set your preferences in your account.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<div style="background:var(--navy);padding:72px 48px;text-align:center;">
+  <h2 style="font-family:var(--font-serif);font-size:40px;font-weight:700;color:var(--white);margin-bottom:12px;">Start Your Journey Today</h2>
+  <p style="font-family:var(--font-italic);font-style:italic;font-size:18px;color:rgba(255,255,255,0.65);margin-bottom:32px;">First box ships within 5 days of subscribing</p>
+  <a href="#plans" class="btn-primary" style="font-size:16px;padding:16px 40px;">Choose Your Plan →</a>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><div class="footer-brand-name">Still Supper</div><p class="footer-tagline">Bringing the world to your door.</p></div>
+    <div class="footer-col"><div class="footer-col-title">Explore</div><ul><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Countries</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Order</div><ul><li><a href="menu.html">Menu</a></li><li><a href="subscription.html">Subscribe</a></li><li><a href="gifts.html">Gift a Meal</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Support</div><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Allergen Info</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Passport</div><ul><li><a href="#">My Stamps</a></li><li><a href="#">Rewards</a></li><li><a href="#">My Account</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Cookie Policy</a><a href="#">Allergen Disclaimer</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+function subscribePlan(name, price) {
+  showToast(`${name} plan selected! Proceeding to checkout...`);
+  setTimeout(() => window.location.href = 'checkout.html', 1200);
+}
+function toggleFaq(el) {
+  el.parentElement.classList.toggle('open');
+}
+</script>
+</body>
+</html>

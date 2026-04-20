@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Story — Still Supper</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.about-hero { height: 460px; overflow: hidden; position: relative; }
+.about-hero img { width: 100%; height: 100%; object-fit: cover; }
+
+.values-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+  margin-top: 48px;
+}
+
+.story-section { background: var(--white); padding: 80px 48px; }
+.story-inner { max-width: 720px; margin: 0 auto; text-align: center; }
+.story-section h2 {
+  font-family: var(--font-serif);
+  font-size: 40px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 16px;
+}
+.story-underline {
+  width: 72px; height: 3px;
+  background: var(--gold);
+  margin-bottom: 32px;
+}
+.story-section p {
+  font-size: 16px;
+  color: var(--text-mid);
+  line-height: 1.85;
+  margin-bottom: 20px;
+}
+.story-section p em { color: var(--gold); font-family: var(--font-italic); font-style: italic; }
+
+.stats-section { background: var(--navy); padding: 72px 48px; }
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 40px;
+  max-width: 900px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.team-section { background: var(--cream); padding: 80px 48px; }
+.team-grid {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 32px;
+  margin-top: 48px;
+}
+.team-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  overflow: hidden;
+  box-shadow: var(--shadow);
+}
+.team-card img { width: 100%; height: 220px; object-fit: cover; }
+.team-card-info { padding: 20px; }
+.team-card-info h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--navy); }
+.team-card-info p { font-size: 13px; color: var(--gold); margin-top: 4px; }
+.team-card-info span { font-size: 14px; color: var(--gray); margin-top: 8px; display: block; line-height: 1.5; }
+
+@media (max-width: 900px) {
+  .values-grid, .team-grid { grid-template-columns: 1fr 1fr; }
+  .stats-grid { grid-template-columns: repeat(2,1fr); }
+}
+@media (max-width: 600px) {
+  .values-grid, .team-grid, .stats-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Still Supper</a>
+  <ul class="nav-links">
+    <li><a href="about.html" style="color:var(--gold);">Our Story</a></li>
+    <li><a href="menu.html">Countries</a></li>
+    <li><a href="subscription.html">Subscribe</a></li>
+    <li><a href="gifts.html">Gift a Meal</a></li>
+  </ul>
+  <a href="menu.html" class="btn-nav-cta">Order Now</a>
+  <button class="nav-cart" onclick="window.location.href='cart.html'" aria-label="Cart">
+    <img src="Assets/Images/market.png" alt="Cart" style="width:28px;height:28px;filter:brightness(0) invert(1);display:block;"><span class="cart-badge" style="display:none;">0</span>
+  </button>
+  <button class="nav-hamburger">☰</button>
+</nav>
+
+<!-- HERO -->
+<div class="about-hero">
+  <img src="Assets/Images/About Page/GroupChefs_Wall.png" alt="Still Supper chefs">
+</div>
+
+<!-- GOLD BANNER - OUR PHILOSOPHY -->
+<div class="gold-banner" style="justify-content:center;">
+  <span style="font-size:15px;">Our Philosophy</span>
+</div>
+
+<!-- VALUES -->
+<section class="section-cream">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">What We Stand For</h2>
+    <p class="section-subtitle" style="text-align:center;">Every box is a promise we make to you and to the cultures we represent</p>
+    <div class="values-grid">
+      <div class="value-card">
+        <h3 class="value-title">Cultural Authenticity</h3>
+        <p class="value-text">Every dish is developed with chefs and communities from that country. We don't approximate — we honour.</p>
+      </div>
+      <div class="value-card">
+        <h3 class="value-title">Zero Compromise Quality</h3>
+        <p class="value-text">Sourced ingredients, proper prep, real recipes. If it isn't good enough to serve in-country, it isn't good enough for you.</p>
+      </div>
+      <div class="value-card">
+        <h3 class="value-title">Community First</h3>
+        <p class="value-text">A portion of every sale goes back to the communities whose food we celebrate. Travel creates wealth — so should dining.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW WE STARTED -->
+<section class="story-section">
+  <div class="story-inner">
+    <h2>How Still Supper Started</h2>
+    <p>Still Supper began with a question: why does exploring culture always have to involve a plane ticket? Food is a universal language — every country has a dish that tells its story. We wanted to bring those stories to the dinner table.</p>
+    <p>From the first box — a Barbados experience — we knew we had something people had been waiting for. Not just a meal. A memory. A conversation. A reason to sit still for a little while.</p>
+    <p>That's Still Supper. Bringing the world to your doorstep, <em>one country at a time.</em></p>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats-section">
+  <div class="stats-grid">
+    <div>
+      <div class="stat-number">6+</div>
+      <div class="stat-label">Countries at Launch</div>
+    </div>
+    <div>
+      <div class="stat-number">3</div>
+      <div class="stat-label">Courses Every Box</div>
+    </div>
+    <div>
+      <div class="stat-number">100%</div>
+      <div class="stat-label">Authentic Recipes</div>
+    </div>
+    <div>
+      <div class="stat-number">★ 4.9</div>
+      <div class="stat-label">Average Rating</div>
+    </div>
+  </div>
+</section>
+
+<!-- TEAM -->
+<section class="team-section">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">The People Behind the Plates</h2>
+    <p class="section-subtitle" style="text-align:center;">Chefs, food lovers, and culture enthusiasts</p>
+    <div class="team-grid">
+      <div class="team-card">
+        <img src="Assets/Images/About Page/Barbados_Chef.png" alt="Chef Maya">
+        <div class="team-card-info">
+          <h3>Maya Alleyne</h3>
+          <p>Head of Culinary &amp; Caribbean Cuisine</p>
+          <span>Born in Bridgetown, Barbados. 15 years perfecting Bajan cuisine.</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="Assets/Images/About Page/Japanese_Chef.png" alt="Chef Kenji">
+        <div class="team-card-info">
+          <h3>Kenji Nakamura</h3>
+          <p>Head of Japanese &amp; Asian Cuisine</p>
+          <span>Trained in Kyoto. Brings authentic Japanese techniques to your table.</span>
+        </div>
+      </div>
+      <div class="team-card">
+        <img src="Assets/Images/About Page/Morrocan_Chef.png" alt="Chef Fatima">
+        <div class="team-card-info">
+          <h3>Fatima El Khoury</h3>
+          <p>Head of North African Cuisine</p>
+          <span>Marrakech-born spice expert and two-time culinary award winner.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BAND -->
+<div style="background:var(--gold);padding:60px 48px;text-align:center;">
+  <h2 style="font-family:var(--font-serif);font-size:36px;font-weight:700;color:var(--white);margin-bottom:16px;">Ready to Start Your Journey?</h2>
+  <a href="menu.html" class="btn-dark" style="font-size:16px;">Explore Countries</a>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><div class="footer-brand-name">Still Supper</div><p class="footer-tagline">Bringing the world to your door.</p></div>
+    <div class="footer-col"><div class="footer-col-title">Explore</div><ul><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Countries</a></li><li><a href="#">How It Works</a></li><li><a href="#">Blog</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Order</div><ul><li><a href="menu.html">Menu</a></li><li><a href="subscription.html">Subscribe</a></li><li><a href="gifts.html">Gift a Meal</a></li><li><a href="#">Corporate</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Support</div><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Careers</a></li><li><a href="#">Allergen Info</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Passport</div><ul><li><a href="#">My Stamps</a></li><li><a href="#">Rewards</a></li><li><a href="#">My Account</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Cookie Policy</a><a href="#">Allergen Disclaimer</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+</body>
+</html>

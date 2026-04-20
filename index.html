@@ -1,0 +1,457 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Still Supper — The World on Your Table</title>
+<link rel="stylesheet" href="style.css">
+<style>
+/* ── HERO ── */
+.hero {
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 580px;
+}
+.hero-content {
+  padding: 64px 60px 64px 64px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.hero-title {
+  font-family: var(--font-serif);
+  font-size: 80px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.05;
+  margin-top: 20px;
+}
+.hero-title .gold { color: var(--gold); }
+.hero-subtitle {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 19px;
+  color: rgba(255,255,255,0.7);
+  margin-top: 20px;
+  line-height: 1.6;
+  max-width: 380px;
+}
+.hero-actions {
+  display: flex;
+  gap: 16px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+}
+.hero-img {
+  overflow: hidden;
+}
+.hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* ── HOW IT WORKS ── */
+.how-it-works { padding: 80px 48px; background: var(--cream); text-align: center; }
+.how-steps {
+  display: grid;
+  grid-template-columns: repeat(3,1fr);
+  gap: 24px;
+  max-width: 960px;
+  margin: 48px auto 0;
+  position: relative;
+}
+.how-steps::before {
+  content: '';
+  position: absolute;
+  top: 26px;
+  left: 18%;
+  right: 18%;
+  height: 2px;
+  border-top: 2px dashed var(--gold);
+  opacity: 0.4;
+  z-index: 0;
+}
+.step-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 32px 24px;
+  box-shadow: var(--shadow);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 14px;
+  position: relative;
+  z-index: 1;
+}
+.step-card h3 { font-family: var(--font-serif); font-size: 20px; font-weight: 700; color: var(--navy); }
+.step-card p { font-size: 14px; color: var(--gray); text-align: center; line-height: 1.6; }
+
+/* ── COUNTRIES GRID ── */
+.countries-section { padding: 80px 48px; background: var(--cream); }
+.countries-grid {
+  display: grid;
+  grid-template-columns: repeat(4,1fr);
+  gap: 24px;
+  margin-top: 40px;
+}
+.countries-cta { text-align: center; margin-top: 40px; }
+
+/* ── DUAL CTA ── */
+.dual-cta {
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1px 1fr;
+  gap: 0;
+}
+.dual-cta-divider { background: rgba(255,255,255,0.12); }
+.dual-cta-col {
+  padding: 72px 60px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 12px;
+}
+.dual-cta-col h2 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--white);
+}
+.dual-cta-col p {
+  font-size: 15px;
+  color: rgba(255,255,255,0.65);
+  line-height: 1.6;
+  max-width: 360px;
+  margin-bottom: 12px;
+}
+
+/* ── TESTIMONIALS ── */
+.testimonials-section { padding: 80px 48px; background: var(--cream-light); text-align: center; }
+.testimonials-track {
+  display: flex;
+  gap: 24px;
+  max-width: 1100px;
+  margin: 48px auto 0;
+  justify-content: center;
+}
+.carousel-dots { display: flex; gap: 8px; justify-content: center; margin-top: 28px; }
+.carousel-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: var(--gray-border); border: none; cursor: pointer; transition: background 0.2s;
+}
+.carousel-dot.active { background: var(--gold); }
+
+/* ── NEWSLETTER ── */
+.newsletter-section {
+  background: var(--navy);
+  padding: 72px 48px;
+  text-align: center;
+}
+.newsletter-section h2 {
+  font-family: var(--font-serif);
+  font-size: 36px;
+  font-weight: 700;
+  color: var(--white);
+  margin-bottom: 8px;
+}
+.newsletter-section p {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 17px;
+  color: rgba(255,255,255,0.6);
+}
+
+@media (max-width: 1024px) {
+  .hero { grid-template-columns: 1fr; }
+  .hero-img { height: 300px; }
+  .hero-title { font-size: 56px; }
+  .countries-grid { grid-template-columns: repeat(2,1fr); }
+  .how-steps { grid-template-columns: 1fr; }
+  .how-steps::before { display: none; }
+  .dual-cta { grid-template-columns: 1fr; }
+  .dual-cta-divider { height: 1px; width: auto; }
+  .dual-cta-col { padding: 40px 32px; }
+  .testimonials-track { flex-direction: column; align-items: center; }
+}
+@media (max-width: 640px) {
+  .hero-content { padding: 40px 20px; }
+  .hero-title { font-size: 44px; }
+  .how-it-works, .countries-section { padding: 48px 16px; }
+  .countries-grid { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Still Supper</a>
+  <ul class="nav-links">
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="menu.html">Countries</a></li>
+    <li><a href="subscription.html">Subscribe</a></li>
+    <li><a href="gifts.html">Gift a Meal</a></li>
+  </ul>
+  <a href="menu.html" class="btn-nav-cta">Order Now</a>
+  <button class="nav-cart" onclick="window.location.href='cart.html'" aria-label="Cart">
+    <img src="Assets/Images/market.png" alt="Cart" style="width:28px;height:28px;filter:brightness(0) invert(1);display:block;"><span class="cart-badge" style="display:none;">0</span>
+  </button>
+  <button class="nav-hamburger" aria-label="Menu">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="section-label-line">
+      <span class="section-label">The World on Your Table</span>
+    </div>
+    <h1 class="hero-title">Taste Every <span class="gold">Corner</span> of the World</h1>
+    <p class="hero-subtitle">Authentic 3-course cultural meals delivered straight to your door.</p>
+    <div class="hero-actions">
+      <a href="menu.html" class="btn-primary">Explore Countries</a>
+      <a href="#how-it-works" class="btn-outline">How It Works</a>
+    </div>
+  </div>
+  <div class="hero-img">
+    <img src="Assets/Images/Home Page/Barabdos_Beach.png" alt="Barbados coastline">
+  </div>
+</section>
+
+<!-- GOLD BANNER -->
+<div class="gold-banner">
+  <span>★ This Month: Barbados</span>
+  <span class="gold-banner-dishes">Fishcakes · Naan · Fish & Coucou · Coconut Bread · Rum Sour ·</span>
+  <a href="country-barbados.html" style="color:white;font-weight:700;letter-spacing:0.08em;text-decoration:underline;text-decoration-color:rgba(255,255,255,0.5);">ORDER NOW →</a>
+</div>
+
+<!-- HOW IT WORKS -->
+<section class="how-it-works" id="how-it-works">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">How Still Supper Works</h2>
+    <p class="section-subtitle" style="text-align:center;">Three simple steps to a world-class dining experience at home</p>
+    <div class="how-steps">
+      <div class="step-card">
+        <div class="step-circle">1</div>
+        <h3>Choose a Country</h3>
+        <p>Browse our growing menu of global destinations</p>
+      </div>
+      <div class="step-card">
+        <div class="step-circle">2</div>
+        <h3>Place Your Order</h3>
+        <p>Customise your experience and add a beverage</p>
+      </div>
+      <div class="step-card">
+        <div class="step-circle">3</div>
+        <h3>Enjoy at Home</h3>
+        <p>Sit back, feel the world and travel through food</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EXPLORE COUNTRIES -->
+<section class="countries-section">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Explore Our Countries</h2>
+    <p class="section-subtitle" style="text-align:center;">A new world every time you order</p>
+    <div class="countries-grid">
+
+      <!-- Barbados -->
+      <div class="country-card">
+        <div class="country-card-img">
+          <img src="Assets/Images/Home Page/Barabdos_Beach.png" alt="Barbados">
+          <span class="badge-this-month">This Month ★</span>
+        </div>
+        <div class="country-card-body">
+          <div class="country-name-row"><span class="flag-sq">🇧🇧</span><span class="country-name">Barbados</span></div>
+          <p class="country-subtitle">Caribbean · Pescatarian option</p>
+        </div>
+        <div class="country-card-dishes">
+          <span>Bajan Fishcakes</span>
+          <span>Steam Fish &amp; Coucou</span>
+          <span>Coconut Bread &amp; Ice Cream</span>
+        </div>
+        <div class="country-card-footer">
+          <a href="country-barbados.html" class="btn-primary" style="width:100%;display:flex;">View &amp; Order →</a>
+        </div>
+      </div>
+
+      <!-- Jamaica -->
+      <div class="country-card">
+        <div class="country-card-img">
+          <img src="Assets/Images/Home Page/Jamaica.png" alt="Jamaica">
+        </div>
+        <div class="country-card-body">
+          <div class="country-name-row"><span class="flag-sq">🇯🇲</span><span class="country-name">Jamaica</span></div>
+          <p class="country-subtitle">Caribbean · Chicken variation</p>
+        </div>
+        <div class="country-card-dishes">
+          <span>Lime &amp; Jerk Corn</span>
+          <span>Jerk Chicken &amp; Festival</span>
+          <span>Rum Cake</span>
+        </div>
+        <div class="country-card-footer">
+          <a href="menu.html" class="btn-primary" style="width:100%;display:flex;">View &amp; Order →</a>
+        </div>
+      </div>
+
+      <!-- Morocco -->
+      <div class="country-card">
+        <div class="country-card-img">
+          <img src="Assets/Images/Home Page/Morocco.png" alt="Morocco">
+        </div>
+        <div class="country-card-body">
+          <div class="country-name-row"><span class="flag-sq">🇲🇦</span><span class="country-name">Morocco</span></div>
+          <p class="country-subtitle">Africa · Vegetarian option</p>
+        </div>
+        <div class="country-card-dishes">
+          <span>Harira Soup</span>
+          <span>Lamb Tagine</span>
+          <span>Chebakia &amp; Mint Tea</span>
+        </div>
+        <div class="country-card-footer">
+          <a href="menu.html" class="btn-primary" style="width:100%;display:flex;">View &amp; Order →</a>
+        </div>
+      </div>
+
+      <!-- Japan -->
+      <div class="country-card">
+        <div class="country-card-img">
+          <img src="Assets/Images/Home Page/Japan.png" alt="Japan">
+        </div>
+        <div class="country-card-body">
+          <div class="country-name-row"><span class="flag-sq">🇯🇵</span><span class="country-name">Japan</span></div>
+          <p class="country-subtitle">Asia · Vegetarian option</p>
+        </div>
+        <div class="country-card-dishes">
+          <span>Miso Soup</span>
+          <span>Chicken Katsu Curry</span>
+          <span>Mochi Ice Cream</span>
+        </div>
+        <div class="country-card-footer">
+          <a href="country-japan.html" class="btn-primary" style="width:100%;display:flex;">View &amp; Order →</a>
+        </div>
+      </div>
+
+    </div>
+    <div class="countries-cta">
+      <a href="menu.html" class="btn-outline">View All Countries →</a>
+    </div>
+  </div>
+</section>
+
+<!-- DUAL CTA -->
+<div class="dual-cta">
+  <div class="dual-cta-col">
+    <h2>Collect Your Stamps.</h2>
+    <p>Every order earns a passport stamp. Unlock rewards as you explore the world.</p>
+    <a href="subscription.html" class="btn-primary">Join the Passport →</a>
+  </div>
+  <div class="dual-cta-divider"></div>
+  <div class="dual-cta-col">
+    <h2>Never Miss a Country.</h2>
+    <p>Subscribe and receive a new cultural dining experience every month.</p>
+    <a href="subscription.html" class="btn-primary">See Plans →</a>
+  </div>
+</div>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials-section">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">What Our Guests Say</h2>
+    <div class="testimonials-track">
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"The Barbados box was incredible. Felt like we'd actually travelled."</p>
+        <div class="testimonial-author">— Sarah M., London</div>
+        <div class="testimonial-experience">Barbados Experience · Duo</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"I gifted this for my mum's birthday. She absolutely loved it."</p>
+        <div class="testimonial-author">— James T., Manchester</div>
+        <div class="testimonial-experience">Japan Experience · Duo</div>
+      </div>
+      <div class="testimonial-card">
+        <div class="stars">★★★★★</div>
+        <p class="testimonial-quote">"So much better than a restaurant. The cultural meal was a little luxury."</p>
+        <div class="testimonial-author">— Pete K., Birmingham</div>
+        <div class="testimonial-experience">Morocco Experience · Solo</div>
+      </div>
+    </div>
+    <div class="carousel-dots">
+      <button class="carousel-dot active"></button>
+      <button class="carousel-dot"></button>
+      <button class="carousel-dot"></button>
+    </div>
+  </div>
+</section>
+
+<!-- NEWSLETTER -->
+<section class="newsletter-section">
+  <div class="container">
+    <h2>Be First to Know the Next Country</h2>
+    <p>Join our list for monthly reveals, exclusive offers, and passport rewards</p>
+    <form class="newsletter-form" onsubmit="return false;">
+      <input type="email" placeholder="✉ Your email address..." required>
+      <button type="submit">Subscribe</button>
+    </form>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col">
+      <div class="footer-brand-name">Still Supper</div>
+      <p class="footer-tagline">Bringing the world to your door.</p>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Explore</div>
+      <ul>
+        <li><a href="about.html">Our Story</a></li>
+        <li><a href="menu.html">Countries</a></li>
+        <li><a href="#how-it-works">How It Works</a></li>
+        <li><a href="#">Blog</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Order</div>
+      <ul>
+        <li><a href="menu.html">Menu</a></li>
+        <li><a href="subscription.html">Subscribe</a></li>
+        <li><a href="gifts.html">Gift a Meal</a></li>
+        <li><a href="#">Corporate</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Support</div>
+      <ul>
+        <li><a href="#">FAQ</a></li>
+        <li><a href="#">Contact Us</a></li>
+        <li><a href="#">Careers</a></li>
+        <li><a href="#">Allergen Info</a></li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <div class="footer-col-title">Passport</div>
+      <ul>
+        <li><a href="#">My Stamps</a></li>
+        <li><a href="#">Rewards</a></li>
+        <li><a href="#">My Account</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <a href="#">Privacy Policy</a>
+    <a href="#">Terms &amp; Conditions</a>
+    <a href="#">Cookie Policy</a>
+    <a href="#">Allergen Disclaimer</a>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>

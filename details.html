@@ -1,0 +1,239 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Delivery Details — Still Supper</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.details-layout {
+  display: grid;
+  grid-template-columns: 1fr 360px;
+  gap: 40px;
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 48px;
+}
+.details-form-card {
+  background: var(--white);
+  border-radius: var(--radius);
+  padding: 40px;
+  box-shadow: var(--shadow);
+}
+.details-form-card h2 {
+  font-family: var(--font-serif);
+  font-size: 32px;
+  font-weight: 700;
+  color: var(--navy);
+  margin-bottom: 32px;
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.form-section-title {
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--gray);
+  margin-top: 24px;
+  margin-bottom: 12px;
+}
+.date-slot-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.slot-select {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  border: 1.5px solid var(--gold);
+  border-radius: var(--radius-sm);
+  padding: 12px 16px;
+  background: var(--cream-light);
+  cursor: pointer;
+}
+.slot-icon { width: 16px; height: 12px; background: var(--gray-light); border-radius: 2px; flex-shrink: 0; }
+.slot-select select { border: none; background: transparent; font-size: 14px; color: var(--text-dark); outline: none; flex: 1; cursor: pointer; }
+
+@media (max-width: 900px) {
+  .details-layout { grid-template-columns: 1fr; padding: 24px 20px; }
+  .form-row { grid-template-columns: 1fr; }
+  .date-slot-row { grid-template-columns: 1fr; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Still Supper</a>
+  <ul class="nav-links">
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="menu.html">Countries</a></li>
+    <li><a href="subscription.html">Subscribe</a></li>
+    <li><a href="gifts.html">Gift a Meal</a></li>
+  </ul>
+  <a href="menu.html" class="btn-nav-cta">Order Now</a>
+  <button class="nav-cart" onclick="window.location.href='cart.html'" aria-label="Cart">
+    <img src="Assets/Images/market.png" alt="Cart" style="width:28px;height:28px;filter:brightness(0) invert(1);display:block;"><span class="cart-badge" style="display:none;">0</span>
+  </button>
+  <button class="nav-hamburger">☰</button>
+</nav>
+
+<!-- PROGRESS -->
+<div class="checkout-progress">
+  <div class="progress-steps">
+    <div class="progress-step done">
+      <div class="progress-step-num">✓</div>
+      <div class="progress-step-label">Your Bag</div>
+    </div>
+    <div class="progress-line done"></div>
+    <div class="progress-step active">
+      <div class="progress-step-num">2</div>
+      <div class="progress-step-label">Delivery Details</div>
+    </div>
+    <div class="progress-line"></div>
+    <div class="progress-step">
+      <div class="progress-step-num">3</div>
+      <div class="progress-step-label">Payment</div>
+    </div>
+  </div>
+</div>
+
+<!-- FORM LAYOUT -->
+<div style="background:var(--cream);min-height:70vh;">
+  <div class="details-layout">
+    <div class="details-form-card">
+      <h2>Delivery Details</h2>
+      <form data-validate data-next="checkout.html" id="delivery-form">
+        <div class="form-group">
+          <label class="form-label">Full Name <span class="req">*</span></label>
+          <input type="text" class="form-input" placeholder="First and last name" required id="del-name">
+        </div>
+
+        <div style="height:16px;"></div>
+
+        <div class="form-group">
+          <label class="form-label">Email Address <span class="req">*</span></label>
+          <input type="email" class="form-input" placeholder="your@email.com" required id="del-email">
+        </div>
+
+        <div style="height:16px;"></div>
+
+        <div class="form-group">
+          <label class="form-label">Phone Number <span class="req">*</span></label>
+          <input type="tel" class="form-input" placeholder="+44 ..." required id="del-phone">
+        </div>
+
+        <div style="height:20px;"></div>
+        <div class="form-section-title">Delivery Address</div>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <label class="form-label">Street Address <span class="req">*</span></label>
+          <input type="text" class="form-input" placeholder="House number and street name" required id="del-street">
+        </div>
+
+        <div class="form-group" style="margin-bottom:12px;">
+          <input type="text" class="form-input" placeholder="Apartment, flat, suite (optional)" id="del-apt">
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <input type="text" class="form-input" placeholder="City" required id="del-city">
+          </div>
+          <div class="form-group">
+            <input type="text" class="form-input" placeholder="Postcode" required id="del-postcode">
+          </div>
+        </div>
+
+        <div style="height:20px;"></div>
+        <div class="form-section-title">Preferred Delivery Date &amp; Slot</div>
+
+        <div class="date-slot-row">
+          <div class="slot-select">
+            <div class="slot-icon"></div>
+            <select required id="del-date">
+              <option value="">Choose a date</option>
+              <option>Friday 14 June</option>
+              <option>Saturday 15 June</option>
+              <option>Sunday 16 June</option>
+              <option>Friday 21 June</option>
+              <option>Saturday 22 June</option>
+            </select>
+          </div>
+          <div class="slot-select">
+            <div class="slot-icon"></div>
+            <select required id="del-slot">
+              <option value="">Choose a time slot</option>
+              <option>Morning (9am–12pm)</option>
+              <option>Afternoon (12pm–5pm)</option>
+              <option>Evening (5pm–8pm)</option>
+            </select>
+          </div>
+        </div>
+
+        <div style="height:20px;"></div>
+
+        <div class="form-group">
+          <label class="form-label">Dietary Requirements / Kitchen Notes</label>
+          <textarea class="form-input" rows="3" placeholder="Any allergies, intolerances, or special requests..." id="del-notes" style="resize:vertical;"></textarea>
+        </div>
+
+        <div style="height:28px;"></div>
+
+        <button type="submit" class="btn-primary" style="width:100%;font-size:16px;padding:18px;">
+          Continue to Payment →
+        </button>
+      </form>
+    </div>
+
+    <!-- ORDER SUMMARY SIDEBAR -->
+    <div>
+      <div class="order-summary">
+        <h3>Order Summary</h3>
+        <div id="order-summary-lines"></div>
+        <a href="cart.html" style="display:block;text-align:center;margin-top:16px;font-size:13px;color:var(--gold);">← Edit cart</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><div class="footer-brand-name">Still Supper</div><p class="footer-tagline">Bringing the world to your door.</p></div>
+    <div class="footer-col"><div class="footer-col-title">Explore</div><ul><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Countries</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Order</div><ul><li><a href="menu.html">Menu</a></li><li><a href="subscription.html">Subscribe</a></li><li><a href="gifts.html">Gift a Meal</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Support</div><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Allergen Info</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Passport</div><ul><li><a href="#">My Stamps</a></li><li><a href="#">Rewards</a></li><li><a href="#">My Account</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Cookie Policy</a><a href="#">Allergen Disclaimer</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+document.getElementById('delivery-form').addEventListener('submit', function(e) {
+  e.preventDefault();
+  const name = document.getElementById('del-name').value.trim();
+  const street = document.getElementById('del-street').value.trim();
+  const city = document.getElementById('del-city').value.trim();
+  const date = document.getElementById('del-date').value;
+  const slot = document.getElementById('del-slot').value;
+  if (!name || !street || !city || !date || !slot) {
+    showToast('Please fill in all required fields');
+    return;
+  }
+  // Save delivery info
+  localStorage.setItem('stillsupper_delivery', JSON.stringify({ name, street, city, date, slot }));
+  window.location.href = 'checkout.html';
+});
+
+// Populate order summary
+document.addEventListener('DOMContentLoaded', () => {
+  const cart = getCart();
+  const lines = document.getElementById('order-summary-lines');
+  if (lines) {
+    const sub = cart.reduce((s,i) => s + i.price * (i.qty||1), 0);
+    lines.innerHTML = cart.map(i => `<div class="order-line"><span>${i.name} × ${i.qty||1}</span><span>£${i.price*(i.qty||1)}</span></div>`).join('') +
+      `<div class="order-line"><span>Delivery</span><span style="color:var(--gold)">Free</span></div>` +
+      `<div class="order-line-total"><span>Total</span><span>£${sub}</span></div>`;
+  }
+});
+</script>
+</body>
+</html>

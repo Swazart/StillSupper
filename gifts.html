@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Gift a Meal — Still Supper</title>
+<link rel="stylesheet" href="style.css">
+<style>
+.gifts-hero {
+  background: var(--navy);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  min-height: 500px;
+}
+.gifts-hero-content {
+  padding: 72px 48px 80px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+.gifts-hero-img {
+  overflow: hidden;
+}
+.gifts-hero-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.gifts-hero .label { margin-bottom: 20px; }
+.gifts-hero h1 {
+  font-family: var(--font-serif);
+  font-size: 72px;
+  font-weight: 800;
+  color: var(--white);
+  line-height: 1.05;
+  max-width: 600px;
+}
+.gifts-hero h1 .gold { color: var(--gold); }
+.gifts-hero p {
+  font-family: var(--font-italic);
+  font-style: italic;
+  font-size: 19px;
+  color: rgba(255,255,255,0.65);
+  margin-top: 20px;
+  max-width: 480px;
+  line-height: 1.6;
+}
+
+.gifts-section { background: var(--cream); padding: 72px 48px; }
+.gifts-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 32px; max-width: 860px; margin: 48px auto 0; }
+
+.gift-form-section { background: var(--white); padding: 72px 48px; }
+.gift-form-inner { max-width: 640px; margin: 0 auto; }
+.gift-form-inner h2 { font-family: var(--font-serif); font-size: 36px; font-weight: 700; color: var(--navy); margin-bottom: 8px; }
+.gift-form-inner .subtitle { font-family: var(--font-italic); font-style: italic; font-size: 17px; color: var(--gray); margin-bottom: 36px; }
+
+.gift-how { background: var(--navy); padding: 72px 48px; text-align: center; }
+.gift-how-steps { display: grid; grid-template-columns: repeat(3,1fr); gap: 32px; max-width: 860px; margin: 48px auto 0; }
+.gift-how-step { text-align: center; }
+.gift-how-step h3 { font-family: var(--font-serif); font-size: 18px; font-weight: 700; color: var(--white); margin-top: 16px; margin-bottom: 8px; }
+.gift-how-step p { font-size: 14px; color: rgba(255,255,255,0.6); }
+
+@media (max-width: 768px) {
+  .gifts-hero { grid-template-columns: 1fr; }
+  .gifts-hero-img { height: 280px; }
+  .gifts-hero h1 { font-size: 44px; }
+  .gifts-grid { grid-template-columns: 1fr; }
+  .gift-how-steps { grid-template-columns: 1fr; }
+  .gifts-hero-content, .gifts-section, .gift-form-section, .gift-how { padding: 48px 20px; }
+}
+</style>
+</head>
+<body>
+
+<nav class="navbar">
+  <a href="index.html" class="nav-logo">Still Supper</a>
+  <ul class="nav-links">
+    <li><a href="about.html">Our Story</a></li>
+    <li><a href="menu.html">Countries</a></li>
+    <li><a href="subscription.html">Subscribe</a></li>
+    <li><a href="gifts.html" style="color:var(--gold);">Gift a Meal</a></li>
+  </ul>
+  <a href="menu.html" class="btn-nav-cta">Order Now</a>
+  <button class="nav-cart" onclick="window.location.href='cart.html'" aria-label="Cart">
+    <img src="Assets/Images/market.png" alt="Cart" style="width:28px;height:28px;filter:brightness(0) invert(1);display:block;"><span class="cart-badge" style="display:none;">0</span>
+  </button>
+  <button class="nav-hamburger">☰</button>
+</nav>
+
+<!-- HERO -->
+<section class="gifts-hero">
+  <div class="gifts-hero-content">
+    <div class="label section-label-line"><span class="section-label">Gift Experiences</span></div>
+    <h1>Give the <span class="gold">Gift of the</span> World</h1>
+    <p>The most meaningful gift — a full cultural dining experience, delivered to their door.</p>
+  </div>
+  <div class="gifts-hero-img">
+    <img src="Assets/Images/Gifts Page/Gemini_Generated_Image_s9t5b2s9t5b2s9t5.png" alt="Gifts and dinner experience">
+  </div>
+</section>
+
+<!-- GOLD BANNER -->
+<div class="gold-banner">
+  <span>🎁 PERFECT FOR BIRTHDAYS AND CELEBRATIONS</span>
+</div>
+
+<!-- GIFT OPTIONS -->
+<section class="gifts-section">
+  <div class="container">
+    <h2 class="section-title" style="text-align:center;">Choose Your Gift</h2>
+    <p class="section-subtitle" style="text-align:center;">Two ways to share the world</p>
+    <div class="gifts-grid">
+
+      <!-- Physical -->
+      <div class="gift-card">
+        <div class="gift-card-top">
+          <h3 class="gift-card-title">Physical Gift Box</h3>
+          <p class="gift-card-desc">Premium packaging, full 3-course meal delivered to the recipient's address. Includes recipe card, cultural notes and playlist QR code.</p>
+          <div class="gift-price">From £68</div>
+        </div>
+        <div class="gift-card-footer">
+          <a href="#gift-form" class="btn-primary" style="width:100%;display:flex;">Send a Physical Gift →</a>
+        </div>
+      </div>
+
+      <!-- Digital -->
+      <div class="gift-card">
+        <div class="gift-card-top">
+          <h3 class="gift-card-title">Digital Gift Voucher</h3>
+          <p class="gift-card-desc">Instant delivery by email. Recipient chooses their own country, date and portions. Valid for 12 months.</p>
+          <div class="gift-price">From £32</div>
+        </div>
+        <div class="gift-card-footer">
+          <a href="#gift-form" class="btn-primary" style="width:100%;display:flex;">Send a Digital Voucher →</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- GIFT FORM -->
+<section class="gift-form-section" id="gift-form">
+  <div class="gift-form-inner">
+    <h2>Personalise Your Gift</h2>
+    <p class="subtitle">Make it special with a personal message</p>
+    <form onsubmit="submitGift(event)">
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">Gift Type</label>
+        <select class="form-input">
+          <option>Physical Gift Box — From £68</option>
+          <option>Digital Gift Voucher — From £32</option>
+        </select>
+      </div>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:16px;">
+        <div class="form-group">
+          <label class="form-label">Your Name <span class="req">*</span></label>
+          <input type="text" class="form-input" placeholder="Your name" required>
+        </div>
+        <div class="form-group">
+          <label class="form-label">Recipient's Name <span class="req">*</span></label>
+          <input type="text" class="form-input" placeholder="Their name" required>
+        </div>
+      </div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">Recipient's Email <span class="req">*</span></label>
+        <input type="email" class="form-input" placeholder="their@email.com" required>
+      </div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">Country Experience</label>
+        <select class="form-input">
+          <option>Let them choose (recommended)</option>
+          <option>🇧🇧 Barbados — This Month</option>
+          <option>🇯🇵 Japan</option>
+          <option>🇲🇦 Morocco</option>
+          <option>🇯🇲 Jamaica</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:16px;">
+        <label class="form-label">Number of Portions</label>
+        <select class="form-input">
+          <option>1 person</option>
+          <option>2 people (Duo)</option>
+          <option>3 people</option>
+          <option>4 people</option>
+        </select>
+      </div>
+      <div class="form-group" style="margin-bottom:24px;">
+        <label class="form-label">Personal Message</label>
+        <textarea class="form-input" rows="4" placeholder="Write a personal message for your gift recipient..."></textarea>
+      </div>
+      <button type="submit" class="btn-primary" style="width:100%;font-size:16px;padding:18px;">Proceed to Payment →</button>
+    </form>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section class="gift-how">
+  <h2 class="section-title-white" style="text-align:center;">How Gifting Works</h2>
+  <div class="gift-how-steps">
+    <div class="gift-how-step">
+      <div class="step-circle" style="margin:0 auto;">1</div>
+      <h3>Choose &amp; Personalise</h3>
+      <p>Pick the gift type, country and add your personal message</p>
+    </div>
+    <div class="gift-how-step">
+      <div class="step-circle" style="margin:0 auto;">2</div>
+      <h3>We Deliver the Gift</h3>
+      <p>Physical box shipped to their door, or digital voucher sent instantly</p>
+    </div>
+    <div class="gift-how-step">
+      <div class="step-circle" style="margin:0 auto;">3</div>
+      <h3>They Enjoy the World</h3>
+      <p>Recipient books their delivery date and enjoys a cultural feast at home</p>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="footer-grid">
+    <div class="footer-col"><div class="footer-brand-name">Still Supper</div><p class="footer-tagline">Bringing the world to your door.</p></div>
+    <div class="footer-col"><div class="footer-col-title">Explore</div><ul><li><a href="about.html">Our Story</a></li><li><a href="menu.html">Countries</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Order</div><ul><li><a href="menu.html">Menu</a></li><li><a href="subscription.html">Subscribe</a></li><li><a href="gifts.html">Gift a Meal</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Support</div><ul><li><a href="#">FAQ</a></li><li><a href="#">Contact Us</a></li><li><a href="#">Allergen Info</a></li></ul></div>
+    <div class="footer-col"><div class="footer-col-title">Passport</div><ul><li><a href="#">My Stamps</a></li><li><a href="#">Rewards</a></li><li><a href="#">My Account</a></li></ul></div>
+  </div>
+  <div class="footer-bottom">
+    <a href="#">Privacy Policy</a><a href="#">Terms &amp; Conditions</a><a href="#">Cookie Policy</a><a href="#">Allergen Disclaimer</a>
+  </div>
+</footer>
+<script src="script.js"></script>
+<script>
+function submitGift(e) {
+  e.preventDefault();
+  showToast('Gift order received! Proceeding to payment...');
+  setTimeout(() => window.location.href = 'checkout.html', 1200);
+}
+</script>
+</body>
+</html>
