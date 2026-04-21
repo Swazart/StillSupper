@@ -242,9 +242,9 @@ document.addEventListener('DOMContentLoaded', () => {
   const cart = getCart();
   const sub = cart.reduce((s,i) => s + i.price*(i.qty||1), 0);
   document.getElementById('order-summary-lines').innerHTML =
-    cart.map(i => `<div class="order-line"><span>${i.name} × ${i.qty||1}</span><span>£${i.price*(i.qty||1)}</span></div>`).join('') +
+    cart.map(i => `<div class="order-line"><span>${i.name} × ${i.qty||1}</span><span>$${i.price*(i.qty||1)}</span></div>`).join('') +
     `<div class="order-line"><span>Delivery</span><span style="color:var(--gold)">Free</span></div>` +
-    `<div class="order-line-total"><span>Total</span><span>£${sub}</span></div>`;
+    `<div class="order-line-total"><span>Total</span><span>$${sub}</span></div>`;
 });
 </script>
 </body>

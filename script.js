@@ -81,7 +81,7 @@ function updatePricing(count) {
   const basePrice = 32;
   const total = basePrice * count;
   const el = document.getElementById('total-price');
-  if (el) el.textContent = `£${total}`;
+  if (el) el.textContent = `$${total}`;
 }
 
 // ─── BEVERAGE TOGGLE ───
@@ -194,7 +194,7 @@ function renderCartItems(cart) {
           </div>
         </div>
         <div style="text-align:right;">
-          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#1A1A2E;">£${item.price}</div>
+          <div style="font-family:'Playfair Display',serif;font-size:22px;font-weight:700;color:#1A1A2E;">$${item.price}</div>
           <div style="font-size:13px;color:#888;">per person</div>
           <div style="margin-top:12px;display:flex;align-items:center;gap:8px;">
             <button onclick="changeQty('${item.id}',-1)" style="width:28px;height:28px;border-radius:50%;border:1.5px solid #ccc;background:white;font-size:16px;cursor:pointer;">−</button>
@@ -225,9 +225,9 @@ function renderOrderSummary(cart) {
   const delivery = subtotal > 0 ? 0 : 0;
   const total = subtotal + delivery;
   container.innerHTML = `
-    ${cart.map(i => `<div class="order-line"><span>${i.name} Experience × ${i.qty||1}</span><span>£${i.price * (i.qty||1)}</span></div>`).join('')}
+    ${cart.map(i => `<div class="order-line"><span>${i.name} Experience × ${i.qty||1}</span><span>$${i.price * (i.qty||1)}</span></div>`).join('')}
     <div class="order-line"><span>Delivery</span><span style="color:#C0963C;">Free</span></div>
-    <div class="order-line-total"><span>Total</span><span>£${total}</span></div>
+    <div class="order-line-total"><span>Total</span><span>$${total}</span></div>
   `;
 }
 

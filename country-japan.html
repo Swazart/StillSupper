@@ -63,7 +63,7 @@
         <button class="people-btn" data-count="3">3</button>
         <button class="people-btn" data-count="4">4+</button>
       </div>
-      <div class="price-display" id="total-price">£32 <span>total</span></div>
+      <div class="price-display" id="total-price">$32 <span>total</span></div>
     </div>
 
     <!-- STARTER -->
@@ -111,7 +111,7 @@
         <div class="dish-desc">Premium junmai daiginjo sake from Niigata prefecture, chilled and ready to serve</div>
         <div class="dish-allergens">Allergens: None · Contains alcohol · 300ml bottle</div>
         <div style="margin-top:14px;">
-          <button id="add-beverage-btn" class="btn-outline" style="padding:10px 24px;font-size:14px;">+ Add Beverage (+£9.00)</button>
+          <button id="add-beverage-btn" class="btn-outline" style="padding:10px 24px;font-size:14px;">+ Add Beverage (+$9.00)</button>
           <div id="beverage-added" style="display:none;align-items:center;gap:8px;margin-top:8px;font-size:14px;color:var(--gold);font-weight:700;">✓ Sake added to your order</div>
         </div>
       </div>
@@ -126,7 +126,7 @@
     </div>
 
     <div class="add-to-cart-row">
-      <button class="btn-primary" style="width:100%;font-size:17px;padding:18px;" onclick="addJapanToCart()">Add to Cart — <span id="cart-price">£32</span></button>
+      <button class="btn-primary" style="width:100%;font-size:17px;padding:18px;" onclick="addJapanToCart()">Add to Cart — <span id="cart-price">$32</span></button>
     </div>
   </div>
 </section>
@@ -194,7 +194,7 @@ function addJapanToCart() {
     starter: 'Miso Soup',
     main: 'Chicken Katsu Curry',
     dessert: 'Mochi Ice Cream',
-    beverage: hasBev ? 'Sake (+£9.00)' : null,
+    beverage: hasBev ? 'Sake (+$9.00)' : null,
     price: 32,
     qty: qty
   });
@@ -204,8 +204,8 @@ function addJapanToCart() {
 document.querySelectorAll('.people-btn').forEach(btn => {
   btn.addEventListener('click', () => {
     const count = parseInt(btn.dataset.count);
-    document.getElementById('total-price').innerHTML = `£${32 * count} <span>total</span>`;
-    document.getElementById('cart-price').textContent = `£${32 * count}`;
+    document.getElementById('total-price').innerHTML = `$${32 * count} <span>total</span>`;
+    document.getElementById('cart-price').textContent = `$${32 * count}`;
   });
 });
 </script>
